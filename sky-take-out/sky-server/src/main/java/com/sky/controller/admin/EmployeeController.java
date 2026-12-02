@@ -86,6 +86,15 @@ public class EmployeeController {
         return Result.success(pageResult);
     }
 
+    @PostMapping("status/{status}")
+    @ApiOperation("启用、禁用员工账号")
+    public Result startOrStop(@PathVariable Integer status,@RequestParam Long id) {
+        log.info("员工分页查询:{}",id);
+        employeeService.startOrStop(status,id);
+        return Result.success();
+    }
+
+    
     /**
      * 退出
      *
