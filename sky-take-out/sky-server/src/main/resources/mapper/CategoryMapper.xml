@@ -15,4 +15,29 @@
         </where>
         order by sort
     </select>
+
+    <update id="update">
+        update category
+        <set>
+            <if test="name !=null">
+                name = #{name},
+            </if>
+            <if test="type !=null">
+                type = #{type},
+            </if>
+            <if test="sort !=null">
+                sort = #{sort},
+            </if>
+            <if test="updateTime !=null">
+                update_time = #{updateTime},
+            </if>
+            <if test="updateUser !=null">
+                update_user = #{updateUser},
+            </if>
+            <if test="status !=null">
+                status = #{status},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
 </mapper>
