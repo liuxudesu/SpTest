@@ -6,6 +6,7 @@ import com.sky.entity.Employee;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Update;
 
 @Mapper
 public interface EmployeeMapper {
@@ -38,4 +39,21 @@ public interface EmployeeMapper {
      * @param employee
      */
     void update(Employee employee);
+
+    /**
+     * 根据id查询员工
+     * @param id
+     * @return
+     */
+    @Select("select * from employee where id = #{id}")
+    Employee getById(Long id);
+
+    /**
+     * 修改密码
+     * @param empId
+     * @param oldPwd
+     * @param newPwd
+     */
+    @Update("update employee set password = #{newPwd} where id = #{empId} and password = #{oldPwd}")
+    void updatePassword(Long empId, String oldPwd, String newPwd);
 }
