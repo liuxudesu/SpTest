@@ -3,16 +3,16 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 <mapper namespace="com.sky.mapper.DishMapper">
     <!--动态查询-->
-    <select id="pageQuery" resultType="com.sky.entity.Dish">
+    <select id="pageQuery" resultType="com.sky.vo.DishVO">
         select * from dish
         <where>
             <if test="categoryId !=null">
-                and category_id = #{categoryId},
+                and category_id = #{categoryId}
             </if>
             <if test="name !=null and name != ''">
-                and name = #{type},
+                and name like concat('%', #{name}, '%')
             </if>
-            <if test="status !=null and status != ''">
+            <if test="status !=null">
                 and status =#{status}
             </if>
         </where>
