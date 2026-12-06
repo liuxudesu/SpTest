@@ -141,4 +141,29 @@ public class DishServiceImpl implements DishService {
         dish.setStatus(status);
         dishMapper.update(dish);
     }
+
+    /**
+     * 修改菜品
+     * @param dishVO
+     */
+    @Transactional
+    @Override
+    public void editDish(DishVO dishVO) {
+        Long dishId = dishVO.getId();
+        List<DishFlavor> flavors = dishVO.getFlavors();
+        Dish dish = new  Dish();
+        BeanUtils.copyProperties(dishVO,dish);
+        //修改菜品
+        dishMapper.update(dish);
+        //删除原先菜品口味
+        dishFlavorMapper.deleteFlaovrByDishId(dishId);
+        //新增菜品口味
+
+        if (flavors != null && flavors.size() > 0) {
+            for (DishFlavor flavor : flavors) {
+                flavor.setDishId(dishId);
+            }
+            dishFlavorMapper.insertBatch(flavors);
+        }
+    }
 }

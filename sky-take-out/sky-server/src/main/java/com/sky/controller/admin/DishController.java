@@ -6,6 +6,7 @@ import com.sky.entity.Dish;
 import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.DishService;
+import com.sky.vo.DishVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -94,6 +95,17 @@ public class DishController {
     public Result startOrStop(@PathVariable Integer status,@RequestParam Long id) {
         log.info("菜品起售、停售:{}",id);
         dishService.startOrStop(status,id);
+        return Result.success();
+    }
+
+    /**
+     * 修改菜品
+     */
+    @PutMapping
+    @ApiOperation("修改菜品")
+    public Result editDish(@RequestBody DishVO dishVO) {
+        log.info("修改菜品:{}",dishVO);
+        dishService.editDish(dishVO);
         return Result.success();
     }
 }
