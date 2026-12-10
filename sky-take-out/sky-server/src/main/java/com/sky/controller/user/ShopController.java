@@ -9,11 +9,11 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.*;
 
 /***
- * 店铺操作相关接口
+ * C端-店铺操作接口
  */
 @RestController("ShopUserController")
 @RequestMapping("/user/shop")
-@Api(tags = "店铺操作接口")
+@Api(tags = "C端-店铺操作接口")
 @Slf4j
 public class ShopController {
     @Autowired
