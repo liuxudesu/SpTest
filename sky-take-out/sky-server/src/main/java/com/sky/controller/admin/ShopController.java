@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @RestController("ShopAdminController")
 @RequestMapping("/admin/shop")
-@Api(tags = "店铺操作相关接口")
+@Api(tags = "店铺操作接口")
 @Slf4j
 public class ShopController {
     @Autowired
