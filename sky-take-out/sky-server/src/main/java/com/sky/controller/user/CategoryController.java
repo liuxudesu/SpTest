@@ -9,6 +9,7 @@ import com.sky.service.CategoryService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -31,7 +32,7 @@ public class CategoryController {
      */
     @GetMapping("/list")
     @ApiOperation("根据类型查询分类")
-    public Result queryByType(@RequestParam String type) {
+    public Result queryByType(@Param("type") String type) {
         log.info("根据类型查询分类:{}",type);
         List<Category> categories = categoryService.queryByType(type);
         return Result.success(categories);
