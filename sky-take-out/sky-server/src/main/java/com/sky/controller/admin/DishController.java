@@ -18,7 +18,7 @@ import java.util.List;
 /**
  * 菜品管理
  */
-@RestController
+@RestController("DishAdminController")
 @RequestMapping("/admin/dish")
 @Slf4j
 @Api(tags = "菜品管理")
