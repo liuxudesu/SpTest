@@ -56,4 +56,11 @@ public interface DishService {
      * @param dishVO
      */
     void editDish(DishVO dishVO);
+
+    /**
+     * 根据分类id查询菜品及口味
+     * @param categoryId
+     * @return
+     */
+    List<DishVO> getByCategoryIdWithFlavor(Long categoryId);
 }

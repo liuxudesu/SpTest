@@ -22,6 +22,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -165,5 +166,23 @@ public class DishServiceImpl implements DishService {
             }
             dishFlavorMapper.insertBatch(flavors);
         }
+    }
+
+    /**
+     * 根据分类id查询菜品及口味
+     * @param categoryId
+     * @return
+     */
+    @Override
+    public List<DishVO> getByCategoryIdWithFlavor(Long categoryId) {
+        List<Dish> dishes = dishMapper.getByCategoryId(categoryId);
+        List<DishVO> dishVOs = new ArrayList<>();
+        for (Dish dish : dishes) {
+            DishVO dishVO = new DishVO();
+            BeanUtils.copyProperties(dish,dishVO);
+            dishVO.setFlavors(dishFlavorMapper.getByDishId(dish.getId()));
+            dishVOs.add(dishVO);
+        }
+        return dishVOs;
     }
 }
