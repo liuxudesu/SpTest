@@ -101,7 +101,7 @@ public class EmployeeController {
     @PostMapping("/status/{status}")
     @ApiOperation("启用、禁用员工账号")
     public Result startOrStop(@PathVariable Integer status,@RequestParam Long id) {
-        log.info("员工分页查询:{}",id);
+        log.info("启用、禁用员工账号:{}",id);
         employeeService.startOrStop(status,id);
         return Result.success();
     }

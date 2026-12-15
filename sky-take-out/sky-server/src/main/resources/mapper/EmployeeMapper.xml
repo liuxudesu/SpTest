@@ -22,7 +22,8 @@
                 name = #{name},
             </if>
             <if test="phone != null">
-                phone = #{phone},</if>
+                phone = #{phone},
+            </if>
             <if test="sex != null">
                 sex = #{sex},
             </if>
