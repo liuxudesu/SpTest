@@ -14,8 +14,8 @@
             <if test="dishFlavor != null">
                 and dish_flavor = #{dishFlavor}
             </if>
-        </where>
             and user_id = #{userId}
+        </where>
     </select>
 
     <update id="update">
