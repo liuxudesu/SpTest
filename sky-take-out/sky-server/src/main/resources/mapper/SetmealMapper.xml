@@ -12,7 +12,7 @@
         order by create_time desc
     </select>
 
-    <update id="update" parameterType="Setmeal">
+    <update id="update" parameterType="com.sky.entity.Setmeal">
         update setmeal
         <set>
             <if test="name != null">

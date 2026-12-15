@@ -1,0 +1,80 @@
+package com.sky.service.impl;
+
+import com.sky.context.BaseContext;
+import com.sky.dto.ShoppingCartDTO;
+import com.sky.entity.Dish;
+import com.sky.entity.Setmeal;
+import com.sky.entity.ShoppingCart;
+import com.sky.mapper.DishMapper;
+import com.sky.mapper.SetmealMapper;
+import com.sky.mapper.ShoppingCartMapper;
+import com.sky.service.ShoppingCartService;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Service
+public class ShoppingCartServiceImpl implements ShoppingCartService {
+    @Autowired
+    private ShoppingCartMapper shoppingCartMapper;
+    @Autowired
+    private ShoppingCartService shoppingCartService;
+    @Autowired
+    private DishMapper dishMapper;
+    @Autowired
+    private SetmealMapper setmealMapper;
+
+
+    @Override
+    public void addShoppingCart(ShoppingCartDTO shoppingCartDTO) {
+        //获取当前用户信息
+        Long userId = BaseContext.getCurrentId();
+        //获取当前用户购物车信息
+        ShoppingCart shoppingCart = new ShoppingCart();
+        BeanUtils.copyProperties(shoppingCartDTO,shoppingCart);
+        shoppingCart.setUserId(userId);
+        List<ShoppingCart> cartList = shoppingCartMapper.selecthoppingCartByUserId(shoppingCart);
+        //判断当前传递商品是否存在于购物车,如果查询出的数据不为空,则表示此商品或此套餐已存在于购物车中
+        if(cartList != null && cartList.size() > 0){
+            //存在
+            shoppingCart = cartList.get(0);
+            shoppingCart.setNumber(shoppingCart.getNumber() + 1);
+            shoppingCartService.update(shoppingCart);
+        }else {
+            //不存在,新增购物车信息
+            if(shoppingCartDTO.getDishId() != null){
+                //将菜品信息添加到购物车
+                shoppingCart.setDishId(shoppingCartDTO.getDishId());
+                Dish dish = dishMapper.getById(shoppingCartDTO.getDishId());
+                shoppingCart.setName(dish.getName());
+                shoppingCart.setImage(dish.getImage());
+                shoppingCart.setAmount(dish.getPrice());
+                shoppingCart.setNumber(1);
+                shoppingCart.setCreateTime(LocalDateTime.now());
+                shoppingCartService.insert(shoppingCart);
+            }else  {
+                //将套餐信息添加到购物车
+                Setmeal setmeal = setmealMapper.querySetMealById(shoppingCartDTO.getSetmealId());
+                shoppingCart.setName(setmeal.getName());
+                shoppingCart.setImage(setmeal.getImage());
+                shoppingCart.setAmount(setmeal.getPrice());
+                shoppingCart.setNumber(1);
+                shoppingCart.setCreateTime(LocalDateTime.now());
+                shoppingCartService.insert(shoppingCart);
+            }
+        }
+    }
+
+    @Override
+    public void update(ShoppingCart shoppingCart) {
+        shoppingCartMapper.update(shoppingCart);
+    }
+
+    @Override
+    public void insert(ShoppingCart shoppingCart) {
+        shoppingCartMapper.insert(shoppingCart);
+    }
+}

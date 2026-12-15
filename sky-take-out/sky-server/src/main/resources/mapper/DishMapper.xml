@@ -19,7 +19,7 @@
         order by update_time desc
     </select>
     <!--更新-->
-    <update id="update" parameterType="Dish">
+    <update id="update" parameterType="com.sky.entity.Dish">
         update dish
         <set>
             <if test="image != null">
