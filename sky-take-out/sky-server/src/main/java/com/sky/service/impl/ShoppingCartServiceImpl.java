@@ -29,6 +29,10 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
     private SetmealMapper setmealMapper;
 
 
+    /**
+     * 添加购物车
+     * @param shoppingCartDTO
+     */
     @Override
     public void addShoppingCart(ShoppingCartDTO shoppingCartDTO) {
         //获取当前用户信息
@@ -69,18 +73,26 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
         }
     }
 
+    /**
+     * 更新购物车
+     * @param shoppingCart
+     */
     @Override
     public void update(ShoppingCart shoppingCart) {
         shoppingCartMapper.update(shoppingCart);
     }
 
+    /**
+     * 新增购物车
+     * @param shoppingCart
+     */
     @Override
     public void insert(ShoppingCart shoppingCart) {
         shoppingCartMapper.insert(shoppingCart);
     }
 
     /**
-     *
+     *查看购物车
      * @return
      */
     @Override
@@ -89,5 +101,14 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
         shoppingCart.setUserId(BaseContext.getCurrentId());
         List<ShoppingCart> carts = shoppingCartMapper.selecthoppingCartByUserId(shoppingCart);
         return carts;
+    }
+
+    /**
+     * 清空购物车
+     */
+    @Override
+    public void deleteBatch() {
+        Long userId = BaseContext.getCurrentId();
+        shoppingCartMapper.deleteByUserId(userId);
     }
 }

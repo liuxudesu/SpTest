@@ -50,4 +50,16 @@ public class ShoppingCartController {
         log.info("查看购物车");
         return Result.success(shoppingCartService.showShoppingCart());
     }
+
+
+    /**
+     * 清空购物车
+     */
+    @DeleteMapping("/clean")
+    @ApiOperation("清空购物车")
+    public Result deleteBatch() {
+        log.info("清空购物车");
+        shoppingCartService.deleteBatch();
+        return Result.success();
+    }
 }
