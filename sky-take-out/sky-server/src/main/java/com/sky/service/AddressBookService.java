@@ -36,4 +36,10 @@ public interface AddressBookService {
      * @param id
      */
     void setDefault(Long id);
+
+    /**
+     * deleteById
+     * @param id
+     */
+    void deleteById(Long id);
 }

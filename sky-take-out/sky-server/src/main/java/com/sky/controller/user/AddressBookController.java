@@ -78,4 +78,15 @@ public class AddressBookController {
         addressBookService.setDefault(addressBook.getId());
         return  Result.success();
     }
+
+    /**
+     * 根据id删除地址
+     */
+    @DeleteMapping
+    @ApiOperation("根据id删除地址")
+    public Result deleteById(@RequestParam Long id) {
+        log.info("根据id删除地址:{}", id);
+        addressBookService.deleteById(id);
+        return  Result.success();
+    }
 }
