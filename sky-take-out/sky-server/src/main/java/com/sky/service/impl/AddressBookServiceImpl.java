@@ -23,9 +23,9 @@ public class AddressBookServiceImpl implements AddressBookService {
     @Override
     public void addAddress(AddressBook addressBook) {
         addressBook.setUserId(BaseContext.getCurrentId());
-        addressBook.setIsDefault(StatusConstant.DISABLE);
         //判断当前用户是否为第一次新增地址
         List<AddressBook> list = addressBookMapper.list(addressBook);
+        addressBook.setIsDefault(StatusConstant.DISABLE);
         addressBookMapper.insert(addressBook);
         if(list.size() == 0){
             //获取当前用户的id
@@ -46,4 +46,18 @@ public class AddressBookServiceImpl implements AddressBookService {
         addressBook.setUserId(BaseContext.getCurrentId());
         return addressBookMapper.list(addressBook);
     }
+
+    /**
+     * 查询默认地址
+     * @return
+     */
+    @Override
+    public AddressBook queryDefaultAddressBook() {
+        AddressBook addressBook = new AddressBook();
+        addressBook.setUserId(BaseContext.getCurrentId());
+        addressBook.setIsDefault(StatusConstant.ENABLE);
+        List<AddressBook> list = addressBookMapper.list(addressBook);
+        return (list == null || list.isEmpty()) ? null : list.get(0);
+    }
+
 }

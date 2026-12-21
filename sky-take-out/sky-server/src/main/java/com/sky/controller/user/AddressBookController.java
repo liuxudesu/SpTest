@@ -46,4 +46,15 @@ public class AddressBookController {
         List<AddressBook> list = addressBookService.list();
         return  Result.success(list);
     }
+
+    /**
+     * 查询默认地址
+     */
+    @GetMapping("/default")
+    @ApiOperation("查询默认地址")
+    public Result queryDefaultAddressBook() {
+        log.info("查询默认地址");
+        AddressBook addressBook = addressBookService.queryDefaultAddressBook();
+        return  Result.success(addressBook);
+    }
 }

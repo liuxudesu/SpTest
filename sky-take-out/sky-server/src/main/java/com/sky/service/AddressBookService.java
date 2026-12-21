@@ -17,4 +17,10 @@ public interface AddressBookService {
      * @return
      */
     List<AddressBook> list();
+
+    /**
+     * 查询默认地址
+     * @return
+     */
+    AddressBook queryDefaultAddressBook();
 }
