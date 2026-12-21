@@ -42,4 +42,10 @@ public interface AddressBookService {
      * @param id
      */
     void deleteById(Long id);
+
+    /**
+     * 根据id修改地址
+     * @param id
+     */
+    void editById(AddressBook addressBook);
 }

@@ -89,4 +89,15 @@ public class AddressBookController {
         addressBookService.deleteById(id);
         return  Result.success();
     }
+
+    /**
+     * 根据id修改地址
+     */
+    @PutMapping
+    @ApiOperation("根据id修改地址")
+    public Result editById(@RequestBody AddressBook addressBook) {
+        log.info("根据id修改地址:{}", addressBook);
+        addressBookService.editById(addressBook);
+        return  Result.success();
+    }
 }

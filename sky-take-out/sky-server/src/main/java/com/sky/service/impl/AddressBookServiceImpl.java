@@ -105,4 +105,13 @@ public class AddressBookServiceImpl implements AddressBookService {
         addressBookMapper.deleteById(id);
     }
 
+    /**
+     * 根据id修改地址
+     * @param addressBook
+     */
+    @Override
+    public void editById(AddressBook addressBook) {
+        addressBookMapper.update(addressBook);
+    }
+
 }
