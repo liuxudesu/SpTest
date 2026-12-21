@@ -1,9 +1,11 @@
 package com.sky.controller.user;
 
 import com.sky.constant.JwtClaimsConstant;
+import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.dto.OrdersSubmitDTO;
 import com.sky.dto.UserLoginDTO;
 import com.sky.entity.User;
+import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.OrderService;
 import com.sky.utils.JwtUtil;
@@ -16,7 +18,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.lang.reflect.Array;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /***
@@ -52,5 +56,16 @@ public class OrderController {
         log.info("查询订单详情：{}", id);
         OrderVO orderVO = orderService.queryOrderDetailById(id);
         return Result.success(orderVO);
+    }
+
+    /**
+     *历史订单查询
+     */
+    @GetMapping("/historyOrders")
+    @ApiOperation("历史订单查询")
+    public Result<PageResult> queryHistoryOrder(OrdersPageQueryDTO ordersPageQueryDTO) {
+        log.info("历史订单查询:{}", ordersPageQueryDTO);
+        PageResult pageResult = orderService.queryHistoryOrder(ordersPageQueryDTO);
+        return Result.success(pageResult);
     }
 }

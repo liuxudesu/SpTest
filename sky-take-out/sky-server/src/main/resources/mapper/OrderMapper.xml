@@ -15,4 +15,17 @@
              #{estimatedDeliveryTime}, #{deliveryStatus}, #{deliveryTime},
              #{packAmount}, #{tablewareNumber}, #{tablewareStatus})
     </insert>
+
+    <select id="pageQuery" resultType="com.sky.vo.OrderVO">
+        select * from orders
+        <where>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+            <if test="userId != null">
+                and user_id = #{userId}
+            </if>
+        </where>
+        order by order_time desc
+    </select>
 </mapper>

@@ -1,6 +1,8 @@
 package com.sky.service;
 
+import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.dto.OrdersSubmitDTO;
+import com.sky.result.PageResult;
 import com.sky.vo.OrderSubmitVO;
 import com.sky.vo.OrderVO;
 
@@ -19,4 +21,12 @@ public interface OrderService {
      * @return
      */
     OrderVO queryOrderDetailById(Long id);
+
+    /**
+     * 历史订单查询
+     *
+     * @param ordersPageQueryDTO
+     * @return
+     */
+    PageResult queryHistoryOrder(OrdersPageQueryDTO ordersPageQueryDTO);
 }
