@@ -7,8 +7,10 @@ import com.sky.mapper.AddressBookMapper;
 import com.sky.service.AddressBookService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+
 
 @Service
 public class AddressBookServiceImpl implements AddressBookService {
@@ -71,6 +73,27 @@ public class AddressBookServiceImpl implements AddressBookService {
         addressBook.setId(id);
         List<AddressBook> list = addressBookMapper.list(addressBook);
         return (list == null || list.isEmpty()) ? null : list.get(0);
+    }
+
+    /**
+     * 设置默认地址
+     * @param id
+     */
+    @Override
+    @Transactional
+    public void setDefault(Long id) {
+        //查询默认地址
+        AddressBook defaultAddressBook =  queryDefaultAddressBook();
+        if (defaultAddressBook != null) {
+            defaultAddressBook.setIsDefault(StatusConstant.DISABLE);
+            //原默认地址取消默认
+            addressBookMapper.update(defaultAddressBook);
+        }
+        AddressBook addressBook = new AddressBook();
+        addressBook.setIsDefault(StatusConstant.ENABLE);
+        addressBook.setId(id);
+        //根据当前地址id设置默认
+        addressBookMapper.update(addressBook);
     }
 
 }

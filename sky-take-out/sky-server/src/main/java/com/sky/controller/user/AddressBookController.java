@@ -68,4 +68,14 @@ public class AddressBookController {
         AddressBook addressBook = addressBookService.queryById(id);
         return  Result.success(addressBook);
     }
+    /**
+     * 设置默认地址
+     */
+    @PutMapping("/default")
+    @ApiOperation("设置默认地址")
+    public Result setDefault(@RequestBody AddressBook addressBook) {
+        log.info("设置默认地址:{}", addressBook);
+        addressBookService.setDefault(addressBook.getId());
+        return  Result.success();
+    }
 }
