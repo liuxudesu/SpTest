@@ -57,4 +57,15 @@ public class AddressBookController {
         AddressBook addressBook = addressBookService.queryDefaultAddressBook();
         return  Result.success(addressBook);
     }
+
+    /**
+     * 根据id查询地址
+     */
+    @GetMapping("/{id}")
+    @ApiOperation("根据id查询地址")
+    public Result queryById(@PathVariable Long id) {
+        log.info("根据id查询地址:{}", id);
+        AddressBook addressBook = addressBookService.queryById(id);
+        return  Result.success(addressBook);
+    }
 }

@@ -60,4 +60,17 @@ public class AddressBookServiceImpl implements AddressBookService {
         return (list == null || list.isEmpty()) ? null : list.get(0);
     }
 
+    /**
+     * 根据id查询地址
+     * @param id
+     * @return
+     */
+    @Override
+    public AddressBook queryById(Long id) {
+        AddressBook addressBook = new AddressBook();
+        addressBook.setId(id);
+        List<AddressBook> list = addressBookMapper.list(addressBook);
+        return (list == null || list.isEmpty()) ? null : list.get(0);
+    }
+
 }

@@ -23,4 +23,11 @@ public interface AddressBookService {
      * @return
      */
     AddressBook queryDefaultAddressBook();
+
+    /**
+     * 根据id查询地址
+     * @param id
+     * @return
+     */
+    AddressBook queryById(Long id);
 }
