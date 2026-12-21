@@ -46,7 +46,7 @@ public class ShoppingCartController {
      */
     @GetMapping("/list")
     @ApiOperation("查看购物车")
-    public Result<List<ShoppingCart>> getByCategoryId() {
+    public Result<List<ShoppingCart>> showShoppingCart() {
         log.info("查看购物车");
         return Result.success(shoppingCartService.showShoppingCart());
     }

@@ -1,0 +1,49 @@
+package com.sky.service.impl;
+
+import com.sky.constant.StatusConstant;
+import com.sky.context.BaseContext;
+import com.sky.entity.AddressBook;
+import com.sky.mapper.AddressBookMapper;
+import com.sky.service.AddressBookService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class AddressBookServiceImpl implements AddressBookService {
+
+    @Autowired
+    private AddressBookMapper addressBookMapper;
+
+    /**
+     * 新增地址
+     * @param addressBook
+     */
+    @Override
+    public void addAddress(AddressBook addressBook) {
+        addressBook.setUserId(BaseContext.getCurrentId());
+        addressBook.setIsDefault(StatusConstant.DISABLE);
+        //判断当前用户是否为第一次新增地址
+        List<AddressBook> list = addressBookMapper.list(addressBook);
+        addressBookMapper.insert(addressBook);
+        if(list.size() == 0){
+            //获取当前用户的id
+            Long id = addressBook.getId();
+            //设置为默认地址
+            addressBook.setIsDefault(StatusConstant.ENABLE);
+            addressBookMapper.update(addressBook);
+        }
+    }
+
+    /**
+     * 查询当前登录用户的所有地址信息
+     * @return
+     */
+    @Override
+    public List<AddressBook> list() {
+        AddressBook addressBook = new AddressBook();
+        addressBook.setUserId(BaseContext.getCurrentId());
+        return addressBookMapper.list(addressBook);
+    }
+}
