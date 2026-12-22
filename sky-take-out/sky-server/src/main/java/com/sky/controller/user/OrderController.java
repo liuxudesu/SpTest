@@ -2,6 +2,7 @@ package com.sky.controller.user;
 
 import com.sky.constant.JwtClaimsConstant;
 import com.sky.dto.OrdersPageQueryDTO;
+import com.sky.dto.OrdersPaymentDTO;
 import com.sky.dto.OrdersSubmitDTO;
 import com.sky.dto.UserLoginDTO;
 import com.sky.entity.User;
@@ -9,6 +10,7 @@ import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.OrderService;
 import com.sky.utils.JwtUtil;
+import com.sky.vo.OrderPaymentVO;
 import com.sky.vo.OrderSubmitVO;
 import com.sky.vo.OrderVO;
 import com.sky.vo.UserLoginVO;
@@ -67,5 +69,17 @@ public class OrderController {
         log.info("历史订单查询:{}", ordersPageQueryDTO);
         PageResult pageResult = orderService.queryHistoryOrder(ordersPageQueryDTO);
         return Result.success(pageResult);
+    }
+
+    /**
+     * 订单支付
+     * @param dto
+     * @return
+     */
+    @PutMapping("/payment")
+    @ApiOperation("订单支付")
+    public Result<OrderPaymentVO> payment(@RequestBody OrdersPaymentDTO dto) {
+        log.info("订单支付：{}", dto);
+        return Result.success(orderService.payment(dto));
     }
 }

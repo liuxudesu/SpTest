@@ -5,6 +5,7 @@ import com.github.pagehelper.PageHelper;
 import com.sky.constant.MessageConstant;
 import com.sky.context.BaseContext;
 import com.sky.dto.OrdersPageQueryDTO;
+import com.sky.dto.OrdersPaymentDTO;
 import com.sky.dto.OrdersSubmitDTO;
 import com.sky.entity.*;
 import com.sky.exception.AddressBookBusinessException;
@@ -16,6 +17,7 @@ import com.sky.mapper.OrderMapper;
 import com.sky.mapper.ShoppingCartMapper;
 import com.sky.result.PageResult;
 import com.sky.service.OrderService;
+import com.sky.vo.OrderPaymentVO;
 import com.sky.vo.OrderSubmitVO;
 import com.sky.vo.OrderVO;
 import org.springframework.beans.BeanUtils;
@@ -151,12 +153,38 @@ public class OrderServiceImpl implements OrderService {
     public PageResult queryHistoryOrder(OrdersPageQueryDTO ordersPageQueryDTO) {
         PageHelper.startPage(ordersPageQueryDTO.getPage(),ordersPageQueryDTO.getPageSize());
         ordersPageQueryDTO.setUserId(BaseContext.getCurrentId());
-        
+
         Page<OrderVO> page = orderMapper.pageQuery(ordersPageQueryDTO);
         for (OrderVO orderVO : page.getResult()) {
             //订单详细
             orderVO.setOrderDetailList(orderDetailMapper.getByOrderId(orderVO.getId()));
         }
         return new PageResult(page.getTotal(), page.getResult());
+    }
+
+    /**
+     * 订单支付
+     * @param dto
+     * @return
+     */
+    @Override
+    public OrderPaymentVO payment(OrdersPaymentDTO dto) {
+        Orders ordersDB = orderMapper.getByNumber(dto.getOrderNumber());
+        if (ordersDB == null) {
+            throw new OrderBusinessException(MessageConstant.ORDER_NOT_FOUND);
+        }
+        Orders orders = new Orders();
+        orders.setId(ordersDB.getId());
+        //设置订单状态为待接单
+        orders.setStatus(Orders.TO_BE_CONFIRMED);
+        //设置支付状态为已支付
+        orders.setPayStatus(Orders.PAID);
+        //设置支付时间
+        orders.setCheckoutTime(LocalDateTime.now());
+        orderMapper.update(orders);
+
+        OrderPaymentVO vo = new OrderPaymentVO();
+        vo.setPackageStr(String.valueOf(Orders.PAID));   // "1"
+        return vo;
     }
 }

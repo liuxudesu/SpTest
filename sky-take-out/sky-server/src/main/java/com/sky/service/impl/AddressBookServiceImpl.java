@@ -13,6 +13,7 @@ import java.util.List;
 
 
 @Service
+@Transactional
 public class AddressBookServiceImpl implements AddressBookService {
 
     @Autowired
@@ -77,7 +78,6 @@ public class AddressBookServiceImpl implements AddressBookService {
      * @param id
      */
     @Override
-    @Transactional
     public void setDefault(Long id) {
         //查询默认地址
         AddressBook defaultAddressBook =  queryDefaultAddressBook();
@@ -99,7 +99,19 @@ public class AddressBookServiceImpl implements AddressBookService {
      */
     @Override
     public void deleteById(Long id) {
+        //先删除
         addressBookMapper.deleteById(id);
+        //再判断是否还有默认地址
+        AddressBook defaultAddressBook =  queryDefaultAddressBook();
+        //无默认地址则准备设置新默认地址
+        if (defaultAddressBook == null){
+            List<AddressBook> rest = list();
+            //当前剩余地址不为空则取剩余第一个地址为默认地址,否则什么也不做
+            if (rest != null && !rest.isEmpty()){
+                Long newDefaultId = rest.get(0).getId();
+                setDefault(newDefaultId);
+            }
+        }
     }
 
     /**

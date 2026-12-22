@@ -33,4 +33,18 @@ public interface OrderMapper {
      * @return
      */
     Page<OrderVO> pageQuery(OrdersPageQueryDTO ordersPageQueryDTO);
+
+    /**
+     * 根据订单号查询订单
+     * @param orderNumber
+     * @return
+     */
+    @Select("select * from orders where number = #{orderNumber}")
+    Orders getByNumber(String orderNumber);
+
+    /**
+     * 更新订单信息
+     * @param orders
+     */
+    void update(Orders orders);
 }
