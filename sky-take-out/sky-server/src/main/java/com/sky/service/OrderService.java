@@ -44,4 +44,10 @@ public interface OrderService {
      * @param id
      */
     void repetition(Long id);
+
+    /**
+     * cancel
+     * @param id
+     */
+    void cancel(Long id);
 }
