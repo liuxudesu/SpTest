@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
+@Transactional
 public class OrderServiceImpl implements OrderService {
 
     @Autowired
@@ -47,7 +48,6 @@ public class OrderServiceImpl implements OrderService {
      * @param dto
      * @return
      */
-    @Transactional
     @Override
     public OrderSubmitVO submit(OrdersSubmitDTO dto) {
         Long userId = BaseContext.getCurrentId();
@@ -186,5 +186,26 @@ public class OrderServiceImpl implements OrderService {
         OrderPaymentVO vo = new OrderPaymentVO();
         vo.setPackageStr(String.valueOf(Orders.PAID));   // "1"
         return vo;
+    }
+
+    /**
+     * 再来一单
+     * @param id
+     */
+    @Override
+    public void repetition(Long id) {
+        Long userId = BaseContext.getCurrentId();
+        //查询订单明细
+        List<OrderDetail> orderDetailList = orderDetailMapper.getByOrderId(id);
+        //逐条转成购物车并插入
+        for (OrderDetail detail : orderDetailList) {
+            ShoppingCart cart = new ShoppingCart();
+            //忽略id,让购物车自己生成id
+            BeanUtils.copyProperties(detail, cart, "id");
+            cart.setUserId(userId);
+            cart.setCreateTime(LocalDateTime.now());
+            //插入到购物车
+            shoppingCartMapper.insert(cart);
+        }
     }
 }

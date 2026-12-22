@@ -38,4 +38,10 @@ public interface OrderService {
      * @return
      */
     OrderPaymentVO payment(OrdersPaymentDTO dto);
+
+    /**
+     * 再来一单
+     * @param id
+     */
+    void repetition(Long id);
 }
