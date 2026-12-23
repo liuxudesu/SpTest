@@ -1,5 +1,6 @@
 package com.sky.service;
 
+import com.sky.dto.OrdersCancelDTO;
 import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.dto.OrdersPaymentDTO;
 import com.sky.dto.OrdersSubmitDTO;
@@ -46,8 +47,21 @@ public interface OrderService {
     void repetition(Long id);
 
     /**
-     * cancel
+     * 用户取消订单
      * @param id
      */
     void cancel(Long id);
+
+    /**
+     * 管理端取消订单
+     * @param dto
+     */
+    void adminCancel(OrdersCancelDTO dto);
+
+    /**
+     * 订单搜索
+     * @param dto
+     * @return
+     */
+    PageResult pageQuery(OrdersPageQueryDTO dto);
 }

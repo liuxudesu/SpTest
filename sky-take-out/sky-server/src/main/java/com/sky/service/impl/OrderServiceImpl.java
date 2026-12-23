@@ -4,6 +4,7 @@ import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.sky.constant.MessageConstant;
 import com.sky.context.BaseContext;
+import com.sky.dto.OrdersCancelDTO;
 import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.dto.OrdersPaymentDTO;
 import com.sky.dto.OrdersSubmitDTO;
@@ -237,5 +238,47 @@ public class OrderServiceImpl implements OrderService {
             orders.setPayStatus(Orders.REFUND);
         }
         orderMapper.update(orders);
+    }
+
+    /**
+     * 管理端取消订单
+     * @param dto
+     */
+    @Override
+    public void adminCancel(OrdersCancelDTO dto) {
+        //查询订单
+        Orders ordersDB = orderMapper.queryById(dto.getId());
+        if (ordersDB == null) {
+            throw new OrderBusinessException(MessageConstant.ORDER_NOT_FOUND);
+        }
+        Orders orders = new Orders();
+        BeanUtils.copyProperties(dto, orders);
+        //设置订单状态为已取消
+        orders.setStatus(Orders.CANCELLED);
+        //设置取消时间
+        orders.setCancelTime(LocalDateTime.now());
+        //如果已付款,标记退款
+        if (Orders.PAID.equals(ordersDB.getPayStatus())) {
+            //标记支付状态为退款
+            orders.setPayStatus(Orders.REFUND);
+        }
+        orderMapper.update(orders);
+    }
+
+    /**
+     * 订单搜索
+     * @param dto
+     * @return
+     */
+    @Override
+    public PageResult pageQuery(OrdersPageQueryDTO dto) {
+        PageHelper.startPage(dto.getPage(),dto.getPageSize());
+        //查询订单
+        Page<OrderVO> page = orderMapper.pageQuery(dto);
+        for (OrderVO orderVO : page.getResult()) {
+            //订单详细
+            orderVO.setOrderDetailList(orderDetailMapper.getByOrderId(orderVO.getId()));
+        }
+        return new PageResult(page.getTotal(), page.getResult());
     }
 }
