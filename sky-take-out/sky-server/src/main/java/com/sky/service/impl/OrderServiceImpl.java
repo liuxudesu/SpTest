@@ -16,6 +16,7 @@ import com.sky.mapper.ShoppingCartMapper;
 import com.sky.result.PageResult;
 import com.sky.service.OrderService;
 import com.sky.vo.OrderPaymentVO;
+import com.sky.vo.OrderStatisticsVO;
 import com.sky.vo.OrderSubmitVO;
 import com.sky.vo.OrderVO;
 import org.springframework.beans.BeanUtils;
@@ -361,6 +362,19 @@ public class OrderServiceImpl implements OrderService {
         //设置订单送达时间
         orders.setDeliveryTime(LocalDateTime.now());
         orderMapper.update(orders);
+    }
+
+    @Override
+    public OrderStatisticsVO statistics() {
+        OrderStatisticsVO vo = new OrderStatisticsVO();
+        //设置待接单数量
+        vo.setToBeConfirmed(orderMapper.queryStatisticsByStatus(Orders.TO_BE_CONFIRMED));
+        //设置待派送数量
+        vo.setConfirmed(orderMapper.queryStatisticsByStatus(Orders.CONFIRMED));
+        //设置派送中数量
+        vo.setDeliveryInProgress(orderMapper.queryStatisticsByStatus(Orders.DELIVERY_IN_PROGRESS));
+
+        return vo;
     }
 
 }

@@ -47,4 +47,11 @@ public interface OrderMapper {
      * @param orders
      */
     void update(Orders orders);
+
+    /**
+     * 根据状态查询订单数量
+     * @return
+     */
+    @Select("select count(*) from orders where status = #{status}")
+    Integer queryStatisticsByStatus(Integer status);
 }
