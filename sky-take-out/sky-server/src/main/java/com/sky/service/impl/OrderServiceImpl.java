@@ -285,8 +285,15 @@ public class OrderServiceImpl implements OrderService {
      */
     @Override
     public void confirm(OrdersConfirmDTO dto) {
+        //查询订单
+        Orders ordersDB = orderMapper.queryById(dto.getId());
+        //只有待接单状态可以接单
+        if (ordersDB == null || !ordersDB.getStatus().equals(Orders.TO_BE_CONFIRMED)) {
+            throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
+        }
         Orders orders = new Orders();
         BeanUtils.copyProperties(dto, orders);
+        //设置订单状态为3已接单
         orders.setStatus(Orders.CONFIRMED);
         orderMapper.update(orders);
     }
@@ -332,6 +339,27 @@ public class OrderServiceImpl implements OrderService {
         orders.setId(id);
         //设置订单状态为派送中
         orders.setStatus(Orders.DELIVERY_IN_PROGRESS);
+        orderMapper.update(orders);
+    }
+
+    /**
+     * 完成订单
+     * @param id
+     */
+    @Override
+    public void complete(Long id) {
+        //查询状态
+        Orders ordersDB = orderMapper.queryById(id);
+        //只有状态是派送中才可以完成
+        if (ordersDB == null || !Orders.DELIVERY_IN_PROGRESS.equals(ordersDB.getStatus())) {
+            throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
+        }
+        Orders orders = new Orders();
+        orders.setId(id);
+        //设置订单状态为完成
+        orders.setStatus(Orders.COMPLETED);
+        //设置订单送达时间
+        orders.setDeliveryTime(LocalDateTime.now());
         orderMapper.update(orders);
     }
 }
