@@ -58,4 +58,14 @@ public class OrderController {
         return Result.success();
     }
 
+    /**
+     * 拒单
+     */
+    @PutMapping("/rejection")
+    @ApiOperation("拒单")
+    public Result reject(@RequestBody OrdersRejectionDTO dto) {
+        log.info("拒单：{}", dto.getId());
+        orderService.reject(dto);
+        return Result.success();
+    }
 }

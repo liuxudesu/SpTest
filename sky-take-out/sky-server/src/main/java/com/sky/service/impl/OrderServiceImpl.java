@@ -290,4 +290,29 @@ public class OrderServiceImpl implements OrderService {
         orders.setStatus(Orders.CONFIRMED);
         orderMapper.update(orders);
     }
+
+    /**
+     * 拒单
+     * @param dto
+     */
+    @Override
+    public void reject(OrdersRejectionDTO dto) {
+        //查询订单
+        Orders ordersDB = orderMapper.queryById(dto.getId());
+        //只有待接单状态可以拒单
+        if (ordersDB == null || !ordersDB.getStatus().equals(Orders.TO_BE_CONFIRMED)) {
+            throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
+        }
+        Orders orders = new Orders();
+        BeanUtils.copyProperties(dto, orders);
+        //设置订单状态为已取消
+        orders.setStatus(Orders.CANCELLED);
+        //设置取消时间
+        orders.setCancelTime(LocalDateTime.now());
+        if (Orders.PAID.equals(ordersDB.getPayStatus())) {
+            //标记支付状态为退款
+            orders.setPayStatus(Orders.REFUND);
+        }
+        orderMapper.update(orders);
+    }
 }

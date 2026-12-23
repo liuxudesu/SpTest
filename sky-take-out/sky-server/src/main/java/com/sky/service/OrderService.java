@@ -67,4 +67,10 @@ public interface OrderService {
      * @param dto
      */
     void confirm(OrdersConfirmDTO dto);
+
+    /**
+     *  拒单
+     * @param dto
+     */
+    void reject(OrdersRejectionDTO dto);
 }
