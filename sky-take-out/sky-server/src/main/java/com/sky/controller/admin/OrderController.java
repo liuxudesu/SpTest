@@ -68,4 +68,15 @@ public class OrderController {
         orderService.reject(dto);
         return Result.success();
     }
+
+    /**
+     * 派送订单
+     */
+    @PutMapping("/delivery/{id}")
+    @ApiOperation("派送订单")
+    public Result delivery(@PathVariable  Long id) {
+        log.info("派送订单：{}", id);
+        orderService.delivery(id);
+        return Result.success();
+    }
 }

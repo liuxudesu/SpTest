@@ -73,4 +73,10 @@ public interface OrderService {
      * @param dto
      */
     void reject(OrdersRejectionDTO dto);
+
+    /**
+     * 派送订单
+     * @param id
+     */
+    void delivery(Long id);
 }
