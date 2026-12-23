@@ -46,4 +46,16 @@ public class OrderController {
         PageResult pageResult = orderService.pageQuery(dto);
         return Result.success(pageResult);
     }
+
+    /**
+     * 接单
+     */
+    @PutMapping("/confirm")
+    @ApiOperation("接单")
+    public Result confirm(@RequestBody OrdersConfirmDTO dto) {
+        log.info("接单：{}", dto.getId());
+        orderService.confirm(dto);
+        return Result.success();
+    }
+
 }

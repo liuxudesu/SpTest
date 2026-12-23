@@ -1,9 +1,6 @@
 package com.sky.service;
 
-import com.sky.dto.OrdersCancelDTO;
-import com.sky.dto.OrdersPageQueryDTO;
-import com.sky.dto.OrdersPaymentDTO;
-import com.sky.dto.OrdersSubmitDTO;
+import com.sky.dto.*;
 import com.sky.result.PageResult;
 import com.sky.vo.OrderPaymentVO;
 import com.sky.vo.OrderSubmitVO;
@@ -64,4 +61,10 @@ public interface OrderService {
      * @return
      */
     PageResult pageQuery(OrdersPageQueryDTO dto);
+
+    /**
+     * 接单
+     * @param dto
+     */
+    void confirm(OrdersConfirmDTO dto);
 }
