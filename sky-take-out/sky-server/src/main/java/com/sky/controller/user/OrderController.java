@@ -7,6 +7,7 @@ import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.OrderService;
 import com.sky.vo.OrderPaymentVO;
+import com.sky.vo.OrderStatisticsVO;
 import com.sky.vo.OrderSubmitVO;
 import com.sky.vo.OrderVO;
 import io.swagger.annotations.Api;
@@ -95,6 +96,17 @@ public class OrderController {
     public Result cancel(@PathVariable Long id) {
         log.info("取消订单：{}", id);
         orderService.cancel(id);
+        return Result.success();
+    }
+
+    /**
+     * 催单
+     */
+    @GetMapping("/reminder/{id}")
+    @ApiOperation("催单")
+    public Result statistics(@PathVariable Long id) {
+        log.info("催单:{}",id);
+        orderService.reminder(id);
         return Result.success();
     }
 }
