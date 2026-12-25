@@ -6,6 +6,7 @@ import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.entity.Orders;
 import com.sky.enumeration.OperationType;
 import com.sky.vo.OrderVO;
+import io.swagger.models.auth.In;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
@@ -66,4 +67,35 @@ public interface OrderMapper {
     @Select("select * from orders where status = #{status} and order_time < #{orderTime}")
     List<Orders> getByStatusAndOrdertimeLT(Integer status, LocalDateTime orderTime);
 
+    /**
+     * 查询今日营业额
+     * @param begin
+     * @return
+     */
+    @Select("select sum(amount) from orders where order_time >= #{begin} and status = 5")
+    Double selectTurnover(LocalDateTime begin);
+
+    /**
+     * 查询今日有效订单数
+     * @param begin
+     * @return
+     */
+    @Select("select count(*) from orders where order_time >= #{begin} and status = 5")
+    Integer selectValidOrderCount(LocalDateTime begin);
+
+    /**
+     * 今日订单数
+     * @param begin
+     * @return
+     */
+    @Select("select count(*) from orders where order_time  >= #{begin}")
+    Integer selectTotalOrderCount(LocalDateTime begin);
+
+    /**
+     * 平均客单价
+     * @param begin
+     * @return
+     */
+    @Select("select avg(amount) from orders where order_time >= #{begin} and status = 5")
+    Double selectUnitPrice(LocalDateTime begin);
 }

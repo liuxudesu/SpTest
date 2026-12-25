@@ -6,6 +6,9 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Options;
 import org.apache.ibatis.annotations.Select;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 @Mapper
 public interface UserMapper {
     /**
@@ -24,4 +27,11 @@ public interface UserMapper {
     @Insert("insert into user(openid, name, phone, sex, id_number, avatar, create_time) " +
             "values (#{openid},#{name},#{phone},#{sex},#{idNumber},#{avatar},#{createTime})")
     void insert(User user);
+
+    /**
+     * 查询今日注册用户
+     * @return
+     */
+    @Select("select count(*) from user where create_time >= #{begin} ")
+    Integer selectNewUsers(LocalDateTime begin);
 }

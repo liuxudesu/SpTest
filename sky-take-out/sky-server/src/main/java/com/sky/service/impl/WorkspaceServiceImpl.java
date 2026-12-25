@@ -1,0 +1,49 @@
+package com.sky.service.impl;
+
+import com.sky.mapper.OrderMapper;
+import com.sky.mapper.UserMapper;
+import com.sky.service.WorkspaceService;
+import com.sky.vo.BusinessDataVO;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+@Service
+public class WorkspaceServiceImpl implements WorkspaceService {
+    @Autowired
+    private UserMapper userMapper;
+    @Autowired
+    private OrderMapper orderMapper;
+
+    /**
+     * 查询今日运营数据
+     * @return
+     */
+    @Override
+    public BusinessDataVO businessData() {
+        BusinessDataVO  vo = new BusinessDataVO();
+        LocalDate today = LocalDate.now();
+        LocalDateTime begin = today.atStartOfDay();
+        //新增用户数
+        vo.setNewUsers(userMapper.selectNewUsers(begin));
+        //营业额
+        vo.setTurnover(orderMapper.selectTurnover(begin));
+        //有效订单数
+        Integer validOrderCount = orderMapper.selectValidOrderCount(begin);
+        vo.setValidOrderCount(validOrderCount);
+        //今日订单数
+        Integer totalOrderCount = orderMapper.selectTotalOrderCount(begin);
+        //订单完成率
+        //避免总数为0算数报错
+        if (totalOrderCount != null && totalOrderCount > 0) {
+            vo.setOrderCompletionRate(validOrderCount * 1.0 / totalOrderCount);
+        } else {
+            vo.setOrderCompletionRate(0.0);
+        }
+        //平均客单价
+        vo.setUnitPrice(orderMapper.selectUnitPrice(begin));
+        return vo;
+    }
+}
