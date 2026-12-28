@@ -1,10 +1,12 @@
 package com.sky.service.impl;
 
+import com.sky.mapper.DishMapper;
 import com.sky.mapper.OrderMapper;
 import com.sky.mapper.SetmealMapper;
 import com.sky.mapper.UserMapper;
 import com.sky.service.WorkspaceService;
 import com.sky.vo.BusinessDataVO;
+import com.sky.vo.DishOverViewVO;
 import com.sky.vo.SetmealOverViewVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -20,6 +22,8 @@ public class WorkspaceServiceImpl implements WorkspaceService {
     private OrderMapper orderMapper;
     @Autowired
     private SetmealMapper setmealMapper;
+    @Autowired
+    private DishMapper dishMapper;
 
     /**
      * 查询今日运营数据
@@ -63,6 +67,21 @@ public class WorkspaceServiceImpl implements WorkspaceService {
         vo.setDiscontinued(setmealMapper.queryByStatus(0));
         //已启售数量
         vo.setSold(setmealMapper.queryByStatus(1));
+        return vo;
+    }
+
+    /**
+     * 查询菜品总览
+     * @return
+     */
+    @Override
+    public DishOverViewVO overviewDishes() {
+        DishOverViewVO vo = new DishOverViewVO();
+
+        //已启售数量
+        vo.setSold(dishMapper.queryByStatus(1));
+        //已停售数量
+        vo.setDiscontinued(dishMapper.queryByStatus(0));
         return vo;
     }
 }
