@@ -1,0 +1,40 @@
+package com.sky.controller.admin;
+
+
+import com.sky.result.Result;
+import com.sky.service.ReportService;
+import com.sky.vo.*;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+
+/**
+ * 数据统计相关接口
+ */
+@RestController
+@RequestMapping("/admin/report")
+@Slf4j
+@Api(tags = "数据统计相关接口")
+public class ReportController {
+
+    @Autowired
+    private ReportService reportService;
+
+
+    /**
+     * 查询销量排名top10接口
+     */
+    @GetMapping("/top10")
+    @ApiOperation("查询销量排名top10接口")
+    public Result<SalesTop10ReportVO> topTen(@RequestParam String begin, @RequestParam String end) {
+        log.info("查询销量排名top10接口");
+        SalesTop10ReportVO vo = reportService.topTen(begin,end);
+        return Result.success(vo);
+    }
+}

@@ -1,0 +1,14 @@
+package com.sky.service;
+
+import com.sky.vo.SalesTop10ReportVO;
+
+public interface ReportService {
+
+    /**
+     * 查询销量排名top10接口
+     * @param begin
+     * @param end
+     * @return
+     */
+    SalesTop10ReportVO topTen(String begin, String end);
+}

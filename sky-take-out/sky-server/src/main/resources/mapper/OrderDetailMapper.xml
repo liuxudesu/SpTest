@@ -11,4 +11,15 @@
             #{od.dishFlavor}, #{od.number}, #{od.amount})
         </foreach>
     </insert>
+    <select id="queryTopTen" resultType="java.util.Map">
+        select od.name as name, sum(od.number) as total
+        from order_detail od
+        join orders o on od.order_id = o.id
+        where o.order_time &gt;= #{begin}
+        and o.order_time &lt; #{end}
+        and o.status = 5
+        group by od.name
+        order by total desc
+        limit 10
+    </select>
 </mapper>
