@@ -98,4 +98,11 @@ public interface OrderMapper {
      */
     @Select("select avg(amount) from orders where order_time >= #{begin} and status = 5")
     Double selectUnitPrice(LocalDateTime begin);
+
+    /**
+     * 查询全部订单数量
+     * @return
+     */
+    @Select("select count(*) from orders")
+    Integer queryAll();
 }

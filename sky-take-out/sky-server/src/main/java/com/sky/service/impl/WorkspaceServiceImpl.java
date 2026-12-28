@@ -7,6 +7,7 @@ import com.sky.mapper.UserMapper;
 import com.sky.service.WorkspaceService;
 import com.sky.vo.BusinessDataVO;
 import com.sky.vo.DishOverViewVO;
+import com.sky.vo.OrderOverViewVO;
 import com.sky.vo.SetmealOverViewVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -82,6 +83,32 @@ public class WorkspaceServiceImpl implements WorkspaceService {
         vo.setSold(dishMapper.queryByStatus(1));
         //已停售数量
         vo.setDiscontinued(dishMapper.queryByStatus(0));
+        return vo;
+    }
+
+    /**
+     * 查询订单管理数据
+     * @return
+     */
+    @Override
+    public OrderOverViewVO overviewOrders() {
+        OrderOverViewVO vo = new OrderOverViewVO();
+
+        //待接单数量
+        vo.setWaitingOrders(orderMapper.queryStatisticsByStatus(2));
+
+        //待派送数量
+        vo.setDeliveredOrders(orderMapper.queryStatisticsByStatus(3));
+
+        //已完成数量
+        vo.setCompletedOrders(orderMapper.queryStatisticsByStatus(5));
+
+        //已取消数量
+        vo.setCancelledOrders(orderMapper.queryStatisticsByStatus(6));
+
+        //全部订单
+        vo.setAllOrders(orderMapper.queryAll());
+
         return vo;
     }
 }
