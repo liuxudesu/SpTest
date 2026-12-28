@@ -8,6 +8,7 @@ import com.sky.enumeration.OperationType;
 import com.sky.vo.OrderVO;
 import io.swagger.models.auth.In;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 
 import java.time.LocalDateTime;
@@ -105,4 +106,12 @@ public interface OrderMapper {
      */
     @Select("select count(*) from orders")
     Integer queryAll();
+
+    /**
+     * 查询日营业额
+     * @param status
+     * @return
+     */
+    @Select("select ifnull(sum(amount), 0) from orders where status = #{status} and order_time >= #{begin} and order_time < #{end}")
+    Double selectTurnoverByDay(@Param("status") Integer status, @Param("begin") LocalDateTime begin,@Param("end") LocalDateTime end);
 }

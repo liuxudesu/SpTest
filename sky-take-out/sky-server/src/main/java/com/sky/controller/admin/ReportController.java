@@ -37,4 +37,15 @@ public class ReportController {
         SalesTop10ReportVO vo = reportService.topTen(begin,end);
         return Result.success(vo);
     }
+
+    /**
+     * 营业额统计接口
+     */
+    @GetMapping("/turnoverStatistics")
+    @ApiOperation("营业额统计接口")
+    public Result<TurnoverReportVO> turnoverStatistics(@RequestParam String begin, @RequestParam String end) {
+        log.info("营业额统计接口");
+        TurnoverReportVO vo = reportService.turnoverStatistics(begin,end);
+        return Result.success(vo);
+    }
 }
