@@ -1,9 +1,11 @@
 package com.sky.service.impl;
 
 import com.sky.mapper.OrderMapper;
+import com.sky.mapper.SetmealMapper;
 import com.sky.mapper.UserMapper;
 import com.sky.service.WorkspaceService;
 import com.sky.vo.BusinessDataVO;
+import com.sky.vo.SetmealOverViewVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +18,8 @@ public class WorkspaceServiceImpl implements WorkspaceService {
     private UserMapper userMapper;
     @Autowired
     private OrderMapper orderMapper;
+    @Autowired
+    private SetmealMapper setmealMapper;
 
     /**
      * 查询今日运营数据
@@ -44,6 +48,21 @@ public class WorkspaceServiceImpl implements WorkspaceService {
         }
         //平均客单价
         vo.setUnitPrice(orderMapper.selectUnitPrice(begin));
+        return vo;
+    }
+
+    /**
+     * 查询套餐总览
+     * @return
+     */
+    @Override
+    public SetmealOverViewVO overviewSetmeals() {
+        SetmealOverViewVO vo = new SetmealOverViewVO();
+
+        //已停售数量
+        vo.setDiscontinued(setmealMapper.queryByStatus(0));
+        //已启售数量
+        vo.setSold(setmealMapper.queryByStatus(1));
         return vo;
     }
 }

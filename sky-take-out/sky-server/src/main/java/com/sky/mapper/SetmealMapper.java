@@ -70,4 +70,11 @@ public interface SetmealMapper {
      */
     @Delete("delete from setmeal where id = #{id}")
     void deleteById(Long id);
+
+    /**
+     * 根据售卖状态查询套餐数量
+     * @param status
+     */
+    @Select("select count(*) from setmeal where status = #{status}")
+    Integer queryByStatus(Integer status);
 }
