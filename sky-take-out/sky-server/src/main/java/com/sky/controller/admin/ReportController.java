@@ -48,4 +48,15 @@ public class ReportController {
         TurnoverReportVO vo = reportService.turnoverStatistics(begin,end);
         return Result.success(vo);
     }
+
+    /**
+     * 用户统计接口
+     */
+    @GetMapping("/userStatistics")
+    @ApiOperation("用户统计接口")
+    public Result<UserReportVO> userStatistics(@RequestParam String begin, @RequestParam String end) {
+        log.info("用户统计接口");
+        UserReportVO vo = reportService.userStatistics(begin,end);
+        return Result.success(vo);
+    }
 }

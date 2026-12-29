@@ -34,4 +34,21 @@ public interface UserMapper {
      */
     @Select("select count(*) from user where create_time >= #{begin} ")
     Integer selectNewUsers(LocalDateTime begin);
+
+    /**
+     * 查询日新增用户
+     * @param begin
+     * @param end
+     * @return
+     */
+    @Select("select count(*) from user where create_time >= #{begin} and create_time < #{end}")
+    Integer selectDailyUsers(LocalDateTime begin,LocalDateTime end);
+
+    /**
+     * 查询指定日期前全部用户
+     * @param end
+     * @return
+     */
+    @Select("select count(*) from user where create_time < #{end}")
+    Integer selectTotalUsers(LocalDateTime end);
 }

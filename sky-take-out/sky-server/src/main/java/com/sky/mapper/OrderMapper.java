@@ -110,6 +110,8 @@ public interface OrderMapper {
     /**
      * 查询日营业额
      * @param status
+     * @param begin
+     * @param end
      * @return
      */
     @Select("select ifnull(sum(amount), 0) from orders where status = #{status} and order_time >= #{begin} and order_time < #{end}")

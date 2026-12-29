@@ -5,9 +5,11 @@ import com.sky.entity.Orders;
 import com.sky.mapper.DishMapper;
 import com.sky.mapper.OrderDetailMapper;
 import com.sky.mapper.OrderMapper;
+import com.sky.mapper.UserMapper;
 import com.sky.service.ReportService;
 import com.sky.vo.SalesTop10ReportVO;
 import com.sky.vo.TurnoverReportVO;
+import com.sky.vo.UserReportVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -23,6 +25,8 @@ public class ReportServiceImpl implements ReportService {
     private OrderDetailMapper orderDetailMapper;
     @Autowired
     private OrderMapper orderMapper;
+    @Autowired
+    private UserMapper userMapper;
 
     /**
      * 查询销量排名top10接口
@@ -101,5 +105,56 @@ public class ReportServiceImpl implements ReportService {
         return vo;
     }
 
+    /**
+     * 用户统计接口
+     * @param begin
+     * @param end
+     * @return
+     */
+    @Override
+    public UserReportVO userStatistics(String begin, String end) {
+        UserReportVO vo = new UserReportVO();
+        LocalDate startDate = LocalDate.parse(begin);
+        LocalDate endDate = LocalDate.parse(end);
+
+        StringBuilder date = new StringBuilder();
+        StringBuilder totalUser = new StringBuilder();
+        StringBuilder newUser = new StringBuilder();
+
+        LocalDate day = startDate;
+        boolean first = true;
+        while (!day.isAfter(endDate)) {
+            LocalDateTime dayBegin = day.atStartOfDay();
+            LocalDateTime dayEnd = day.plusDays(1).atStartOfDay();
+            Integer dailyUser = userMapper.selectDailyUsers(dayBegin, dayEnd);
+            Integer total = userMapper.selectTotalUsers(dayEnd);
+
+            if (!first) {
+                date.append(",");
+                totalUser.append(",");
+                newUser.append(",");
+            }
+            first = false;
+            //yyyy-MM-dd
+            date.append(day);
+
+            //没新用户就是 0
+            newUser.append(dailyUser == null ? 0 : dailyUser);
+
+            //没用户就是 0
+            totalUser.append(total == null ? 0 : total);
+
+            day = day.plusDays(1);
+        }
+
+        //日期，以逗号分隔
+        vo.setDateList(date.toString());
+        //用户总量，以逗号分隔
+        vo.setTotalUserList(totalUser.toString());
+        //新增用户，以逗号分隔
+        vo.setNewUserList(newUser.toString());
+
+        return vo;
+    }
 
 }
