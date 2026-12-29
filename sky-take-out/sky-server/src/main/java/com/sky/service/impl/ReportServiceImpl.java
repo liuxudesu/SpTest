@@ -9,9 +9,17 @@ import com.sky.vo.OrderReportVO;
 import com.sky.vo.SalesTop10ReportVO;
 import com.sky.vo.TurnoverReportVO;
 import com.sky.vo.UserReportVO;
+import org.apache.poi.ss.usermodel.BorderStyle;
+import org.apache.poi.ss.usermodel.HorizontalAlignment;
+import org.apache.poi.ss.usermodel.IndexedColors;
+import org.apache.poi.ss.usermodel.VerticalAlignment;
+import org.apache.poi.ss.util.CellRangeAddress;
+import org.apache.poi.xssf.usermodel.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -218,6 +226,103 @@ public class ReportServiceImpl implements ReportService {
 
 
         return vo;
+    }
+
+    /**
+     * 导出Excel报表
+     * @param response
+     */
+    @Override
+    public void export(HttpServletResponse response) throws IOException {
+        // 最近30天：昨天往前推30天，共30个完整自然日
+        LocalDate endDate = LocalDate.now().minusDays(1);
+        LocalDate beginDate = endDate.minusDays(29);
+        LocalDate day = beginDate;
+        Integer totalUser = 0;
+
+        XSSFWorkbook workbook = new XSSFWorkbook();
+        XSSFSheet sheet = workbook.createSheet("运营数据统计报表");
+
+        // 第1行：大标题
+        // 标题样式：加粗、16 号、居中
+        XSSFFont titleFont = workbook.createFont();
+        titleFont.setBold(true);
+        titleFont.setFontHeightInPoints((short) 16);
+        XSSFCellStyle titleStyle = workbook.createCellStyle();
+        titleStyle.setFont(titleFont);
+        titleStyle.setAlignment(HorizontalAlignment.CENTER);
+        titleStyle.setVerticalAlignment(VerticalAlignment.CENTER);
+
+        XSSFRow titleRow = sheet.createRow(0);
+        XSSFCell titleCell = titleRow.createCell(0);
+        titleCell.setCellValue("运营数据统计报表");
+        titleCell.setCellStyle(titleStyle);
+        sheet.addMergedRegion(new CellRangeAddress(0, 0, 0, 6)); // A1:G1 合并
+        titleRow.setHeightInPoints(28);
+
+        // 表头样式：加粗、居中、浅灰底、细边框
+        XSSFFont headerFont = workbook.createFont();
+        headerFont.setBold(true);
+        headerFont.setFontHeightInPoints((short) 11);
+        XSSFCellStyle headerStyle = workbook.createCellStyle();
+        headerStyle.setFont(headerFont);
+        headerStyle.setAlignment(HorizontalAlignment.CENTER);
+        headerStyle.setVerticalAlignment(VerticalAlignment.CENTER);
+        headerStyle.setFillForegroundColor(IndexedColors.GREY_25_PERCENT.getIndex());
+        headerStyle.setFillPattern(XSSFCellStyle.SOLID_FOREGROUND);
+        headerStyle.setBorderTop(BorderStyle.THIN);
+        headerStyle.setBorderBottom(BorderStyle.THIN);
+        headerStyle.setBorderLeft(BorderStyle.THIN);
+        headerStyle.setBorderRight(BorderStyle.THIN);
+
+        XSSFRow headerRow = sheet.createRow(1);
+        String[] headers = {"日期", "营业额", "订单数", "有效订单数", "订单完成率", "新增用户数", "总用户数"};
+        for (int i = 0; i < headers.length; i++) {
+            XSSFCell cell = headerRow.createCell(i);
+            cell.setCellValue(headers[i]);
+            cell.setCellStyle(headerStyle);
+        }
+        headerRow.setHeightInPoints(22);
+
+        // 列宽（POI 单位是 1/256 字符宽，乘 256）
+        int[] widths = {14, 14, 12, 14, 14, 14, 14};
+        for (int i = 0; i < widths.length; i++) {
+            sheet.setColumnWidth(i, widths[i] * 256);
+        }
+
+        // 第3行起：每天一行,导入数据
+        int rowIndex = 2;
+        while (!day.isAfter(endDate)) {
+            LocalDateTime dayBegin = day.atStartOfDay();
+            LocalDateTime dayEnd = day.plusDays(1).atStartOfDay();
+
+            Double turnover = orderMapper.selectTurnoverByDay(Orders.COMPLETED, dayBegin, dayEnd);
+            Integer orderCount = orderMapper.queryDailyStatistics(dayBegin, dayEnd);
+            Integer validOrderCount = orderMapper.queryDailyStatisticsByStatus(Orders.COMPLETED, dayBegin, dayEnd);
+            Integer newUsers = userMapper.selectDailyUsers(dayBegin, dayEnd);
+            totalUser += newUsers;
+
+            XSSFRow row = sheet.createRow(rowIndex);
+            row.createCell(0).setCellValue(day.toString());
+            row.createCell(1).setCellValue(turnover == null ? 0.0 : turnover);
+            row.createCell(2).setCellValue(orderCount == null ? 0 : orderCount);
+            row.createCell(3).setCellValue(validOrderCount == null ? 0 : validOrderCount);
+            double rate = (orderCount != null && orderCount > 0) ? validOrderCount * 1.0 / orderCount : 0.0;
+            row.createCell(4).setCellValue(rate);
+            row.createCell(5).setCellValue(newUsers == null ? 0 : newUsers);
+            row.createCell(6).setCellValue(totalUser);
+
+            rowIndex++;
+            day = day.plusDays(1);
+        }
+
+        try {
+            response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+            response.setHeader("Content-Disposition", "attachment;filename=report.xlsx");
+            workbook.write(response.getOutputStream());
+        } finally {
+            workbook.close();
+        }
     }
 
 }

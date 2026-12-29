@@ -2,6 +2,9 @@ package com.sky.service;
 
 import com.sky.vo.*;
 
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+
 public interface ReportService {
 
     /**
@@ -35,4 +38,9 @@ public interface ReportService {
      * @return
      */
     OrderReportVO ordersStatistics(String begin, String end);
+
+    /**
+     * 导出Excel报表接口
+     */
+    void export(HttpServletResponse response) throws IOException;
 }
