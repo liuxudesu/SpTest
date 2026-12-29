@@ -116,4 +116,23 @@ public interface OrderMapper {
      */
     @Select("select ifnull(sum(amount), 0) from orders where status = #{status} and order_time >= #{begin} and order_time < #{end}")
     Double selectTurnoverByDay(@Param("status") Integer status, @Param("begin") LocalDateTime begin,@Param("end") LocalDateTime end);
+
+    /**
+     * 根据状态查询一段时间内订单数量
+     * @param status
+     * @param begin
+     * @param end
+     * @return
+     */
+    @Select("select count(*) from orders where status = #{status} and order_time >= #{begin} and order_time < #{end}")
+    Integer queryDailyStatisticsByStatus(Integer status,LocalDateTime begin,LocalDateTime end);
+
+    /**
+     * 查询一段时间内订单数量
+     * @param begin
+     * @param end
+     * @return
+     */
+    @Select("select count(*) from orders where  order_time >= #{begin} and order_time < #{end}")
+    Integer queryDailyStatistics(LocalDateTime begin,LocalDateTime end);
 }

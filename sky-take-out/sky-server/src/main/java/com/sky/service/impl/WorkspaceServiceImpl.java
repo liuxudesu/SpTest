@@ -1,5 +1,6 @@
 package com.sky.service.impl;
 
+import com.sky.entity.Orders;
 import com.sky.mapper.DishMapper;
 import com.sky.mapper.OrderMapper;
 import com.sky.mapper.SetmealMapper;
@@ -95,16 +96,16 @@ public class WorkspaceServiceImpl implements WorkspaceService {
         OrderOverViewVO vo = new OrderOverViewVO();
 
         //待接单数量
-        vo.setWaitingOrders(orderMapper.queryStatisticsByStatus(2));
+        vo.setWaitingOrders(orderMapper.queryStatisticsByStatus(Orders.TO_BE_CONFIRMED));
 
         //待派送数量
-        vo.setDeliveredOrders(orderMapper.queryStatisticsByStatus(3));
+        vo.setDeliveredOrders(orderMapper.queryStatisticsByStatus(Orders.CONFIRMED));
 
         //已完成数量
-        vo.setCompletedOrders(orderMapper.queryStatisticsByStatus(5));
+        vo.setCompletedOrders(orderMapper.queryStatisticsByStatus(Orders.COMPLETED));
 
         //已取消数量
-        vo.setCancelledOrders(orderMapper.queryStatisticsByStatus(6));
+        vo.setCancelledOrders(orderMapper.queryStatisticsByStatus(Orders.CANCELLED));
 
         //全部订单
         vo.setAllOrders(orderMapper.queryAll());

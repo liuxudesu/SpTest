@@ -59,4 +59,15 @@ public class ReportController {
         UserReportVO vo = reportService.userStatistics(begin,end);
         return Result.success(vo);
     }
+
+    /**
+     * 订单统计接口
+     */
+    @GetMapping("/ordersStatistics")
+    @ApiOperation("订单统计接口")
+    public Result<OrderReportVO> ordersStatistics(@RequestParam String begin, @RequestParam String end) {
+        log.info("订单统计接口");
+        OrderReportVO vo = reportService.ordersStatistics(begin,end);
+        return Result.success(vo);
+    }
 }

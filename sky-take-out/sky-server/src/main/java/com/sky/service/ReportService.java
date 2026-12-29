@@ -1,8 +1,6 @@
 package com.sky.service;
 
-import com.sky.vo.SalesTop10ReportVO;
-import com.sky.vo.TurnoverReportVO;
-import com.sky.vo.UserReportVO;
+import com.sky.vo.*;
 
 public interface ReportService {
 
@@ -29,4 +27,12 @@ public interface ReportService {
      * @return
      */
     UserReportVO userStatistics(String begin, String end);
+
+    /**
+     * 订单统计接口
+     * @param begin
+     * @param end
+     * @return
+     */
+    OrderReportVO ordersStatistics(String begin, String end);
 }

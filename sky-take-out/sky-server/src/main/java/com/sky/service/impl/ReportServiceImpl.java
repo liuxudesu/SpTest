@@ -1,12 +1,11 @@
 package com.sky.service.impl;
 
-import com.sky.entity.Dish;
 import com.sky.entity.Orders;
-import com.sky.mapper.DishMapper;
 import com.sky.mapper.OrderDetailMapper;
 import com.sky.mapper.OrderMapper;
 import com.sky.mapper.UserMapper;
 import com.sky.service.ReportService;
+import com.sky.vo.OrderReportVO;
 import com.sky.vo.SalesTop10ReportVO;
 import com.sky.vo.TurnoverReportVO;
 import com.sky.vo.UserReportVO;
@@ -114,6 +113,7 @@ public class ReportServiceImpl implements ReportService {
     @Override
     public UserReportVO userStatistics(String begin, String end) {
         UserReportVO vo = new UserReportVO();
+
         LocalDate startDate = LocalDate.parse(begin);
         LocalDate endDate = LocalDate.parse(end);
 
@@ -153,6 +153,69 @@ public class ReportServiceImpl implements ReportService {
         vo.setTotalUserList(totalUser.toString());
         //新增用户，以逗号分隔
         vo.setNewUserList(newUser.toString());
+
+        return vo;
+    }
+
+    /**
+     * 订单统计接口
+     * @param begin
+     * @param end
+     * @return
+     */
+    @Override
+    public OrderReportVO ordersStatistics(String begin, String end) {
+        OrderReportVO vo = new OrderReportVO();
+
+        LocalDate startDate = LocalDate.parse(begin);
+        LocalDate endDate = LocalDate.parse(end);
+
+        StringBuilder date = new StringBuilder();
+        StringBuilder order = new StringBuilder();
+        StringBuilder validOrder = new StringBuilder();
+
+
+        LocalDate day = startDate;
+        boolean first = true;
+        while (!day.isAfter(endDate)) {
+            LocalDateTime dayBegin = day.atStartOfDay();
+            LocalDateTime dayEnd = day.plusDays(1).atStartOfDay();
+            Integer dailyValidOrder = orderMapper.queryDailyStatisticsByStatus(Orders.COMPLETED, dayBegin, dayEnd);
+            Integer dailyOrder = orderMapper.queryDailyStatistics( dayBegin, dayEnd);
+
+            if (!first) {
+                date.append(",");
+                order.append(",");
+                validOrder.append(",");
+            }
+            first = false;
+            //yyyy-MM-dd
+            date.append(day);
+
+            //没订单就是 0
+            order.append(dailyOrder == null ? 0 : dailyOrder);
+
+            //没有效订单就是 0
+            validOrder.append(dailyValidOrder == null ? 0 : dailyValidOrder);
+
+            day = day.plusDays(1);
+        }
+
+        //日期，以逗号分隔
+        vo.setDateList(date.toString());
+        //每日订单数，以逗号分隔
+        vo.setOrderCountList(order.toString());
+        //每日有效订单数，以逗号分隔
+        vo.setValidOrderCountList(validOrder.toString());
+        //订单总数
+        Integer TotalOrderCount = orderMapper.queryDailyStatistics(startDate.atStartOfDay(),endDate.atStartOfDay());
+        vo.setTotalOrderCount(TotalOrderCount);
+        //有效订单数
+        Integer ValidOrderCount = orderMapper.queryDailyStatisticsByStatus(Orders.COMPLETED, startDate.atStartOfDay(),endDate.atStartOfDay());
+        vo.setValidOrderCount(ValidOrderCount);
+        //订单完成率
+        vo.setOrderCompletionRate(ValidOrderCount > 0 ? ValidOrderCount * 1.0/TotalOrderCount : 0.0);
+
 
         return vo;
     }
